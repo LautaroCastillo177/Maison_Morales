@@ -1,0 +1,78 @@
+<div class="checkout-container">
+
+  <h2 class="checkout-title">Finalizar Compra</h2>
+
+  <!-- Mensaje informativo -->
+  <div *ngIf="mensaje" class="alert alert-info">
+    {{ mensaje }}
+  </div>
+
+  <div class="checkout-grid" *ngIf="productos.length > 0">
+
+    <!-- Columna izquierda: productos -->
+    <div class="checkout-products">
+      <div class="card">
+        <div class="card-header">Productos en tu carrito</div>
+        <ul class="product-list">
+          <li *ngFor="let p of productos" class="product-item">
+            <img *ngIf="p.imagen"
+              [src]="'http://localhost/api_proyecto/public/uploads/' + p.imagen"
+              class="product-img">
+            <div class="product-info">
+              <strong>{{ p.nombre }}</strong>
+              <p class="desc">{{ p.descripcion }}</p>
+              <small>
+                Cantidad: {{ p.cantidad }}<br>
+                Precio: ${{ p.precio_unitario }}<br>
+                Subtotal: <strong>${{ p.subtotal }}</strong>
+              </small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Columna derecha: resumen + datos de envío -->
+    <div class="checkout-summary">
+      <div class="card resumen-card">
+        <div class="card-body">
+          <h4>Resumen</h4>
+          <p>Subtotal: ${{ subtotal }}</p>
+          <p>Envío: ${{ envio }}</p>
+          <hr>
+          <h4>Total: <strong>${{ total }}</strong></h4>
+        </div>
+      </div>
+
+      <div class="card envio-card">
+        <div class="card-header">Datos de envío</div>
+        <div class="card-body">
+          <input class="form-control" placeholder="Dirección" [(ngModel)]="datos.direccion">
+          <input class="form-control" placeholder="Teléfono" [(ngModel)]="datos.telefono">
+
+          <!-- Nuevo campo: Método de pago -->
+          <select class="form-select" [(ngModel)]="datos.metodo_pago">
+            <option value="" disabled selected>Seleccioná un método de pago</option>
+            <option value="tarjeta">Tarjeta de crédito/débito</option>
+            <option value="transferencia">Transferencia bancaria</option>
+            <option value="mercadopago">Mercado Pago</option>
+            <option value="efectivo">Pago en efectivo</option>
+          </select>
+
+          <button class="btn-confirm"
+            (click)="finalizarCompra()"
+            [disabled]="cargando || !datos.direccion || !datos.telefono || !datos.metodo_pago">
+            {{ cargando ? 'Procesando...' : 'Confirmar compra' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Carrito vacío -->
+  <div *ngIf="productos.length === 0" class="alert alert-warning">
+    Tu carrito está vacío.
+  </div>
+
+</div>

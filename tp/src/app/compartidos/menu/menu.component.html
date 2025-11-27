@@ -1,0 +1,88 @@
+<!-- Barra superior -->
+<div class="top-bar-envio text-center">
+  Envío gratis en compras a partir de $99.000
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-simple navbar-superpuesto" [class.navbar-scrolled]="isScrolled">
+
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" routerLink="/inicio">
+      <img
+        src="https://logos-world.net/wp-content/uploads/2024/07/Maison-Margiela-Logo.png"
+        alt="Logo Maison Margiela" height="36">
+    </a>
+
+    <!-- Botón menú responsive -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link">Inicio</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/productos" routerLinkActive="active" class="nav-link">Productos</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/ofertas" routerLinkActive="active" class="nav-link">Ofertas</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/contactosbien" routerLinkActive="active" class="nav-link">Contacto</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/favoritos" routerLinkActive="active" class="nav-link">Favoritos</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/carrito" routerLinkActive="active" class="nav-link">
+            Carrito 
+            <span class="badge badge-margiela">{{ cantidadProductos }}</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/compras" routerLinkActive="active" class="nav-link">Compras</a>
+        </li>
+
+        <!-- Admin -->
+        <li class="nav-item" *ngIf="usuario?.rol === 'admin'">
+          <a routerLink="/admin" routerLinkActive="active" class="nav-link text-margiela fw-bold">Admin</a>
+        </li>
+
+      </ul>
+
+      <!-- User -->
+      <div class="d-flex align-items-center">
+
+        <!-- Modo oscuro -->
+        <button class="btn btn-sm btn-outline-dark me-3" (click)="alternarModoOscuro()">
+          {{ modoOscuroActivado ? '☀️ Claro' : '🌙 Oscuro' }}
+        </button>
+
+        <ng-container *ngIf="authService.isLoggedIn(); else sinSesion">
+          <span class="me-3 fw-semibold">{{ usuario?.nombre }} ({{ usuario?.rol }})</span>
+          <button class="btn btn-sm btn-danger" (click)="logout()">Cerrar sesión</button>
+        </ng-container>
+
+        <ng-template #sinSesion>
+          <a routerLink="/iniciosesion" class="btn btn-sm btn-outline-dark me-2">Iniciar sesión</a>
+          <a routerLink="/registro" class="btn btn-sm btn-registrarse">Registrarse</a>
+        </ng-template>
+
+      </div>
+
+    </div>
+  </div>
+</nav>

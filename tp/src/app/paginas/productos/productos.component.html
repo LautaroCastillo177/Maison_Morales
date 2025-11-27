@@ -1,0 +1,116 @@
+<!-- Catálogo de productos -->
+<div class="product-list-container" *ngIf="!productoSeleccionado"> 
+  <h2 class="text-center mb-4 text-dark">Catálogo de Productos</h2>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-dark" role="status"></div>
+    <p class="mt-3">Cargando productos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert alert-danger text-center">{{ error }}</div>
+
+  <!-- Listado de productos -->
+  <div class="card-container" *ngIf="!cargando && productos.length > 0">
+    <div class="card" *ngFor="let producto of productos" (click)="verDetalle(producto)">
+      <img
+        [src]="'http://localhost/api_proyecto/public/uploads/' + producto.imagen"
+        class="card-img-top"
+        alt="{{ producto.nombre }}"
+      />
+      <div class="titulo-producto">{{ producto.nombre }}</div>
+      <div class="envase">{{ producto.envase }}</div>
+      <div class="precio">Precio: ${{ producto.precio }}</div>
+      <div>Stock: {{ producto.stock }}</div>
+
+      <div class="acciones">
+        <button
+          class="btn carrito"
+          (click)="agregarAlCarrito(producto); $event.stopPropagation()"
+        >
+          Agregar al carrito
+        </button>
+        <button class="btn-fav" (click)="toggleFavorito(producto); $event.stopPropagation()">
+          <img
+            src="https://cdn-icons-png.flaticon.com/128/1077/1077035.png"
+            alt="Favorito"
+            [class.activo]="favoritos.has(producto.id)"
+          />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay productos -->
+  <div *ngIf="!cargando && productos.length === 0" class="alert alert-info text-center">
+    No hay productos disponibles actualmente.
+  </div>
+</div>
+
+<!-- Ficha de producto -->
+<article *ngIf="productoSeleccionado" class="ficha-producto" itemscope itemtype="https://schema.org/Product">
+
+  <header class="ficha-header">
+    <h1 itemprop="name">{{ productoSeleccionado.nombre }}</h1>
+    <h4 class="marca" itemprop="brand">{{ productoSeleccionado.marca }}</h4>
+  </header>
+
+  <section class="ficha-contenido">
+
+    <div class="ficha-imagen">
+      <img
+        [src]="'http://localhost/api_proyecto/public/uploads/' + productoSeleccionado.imagen"
+        class="card-img-top"
+        alt="{{ productoSeleccionado.nombre }}"
+        itemprop="image"
+      />
+    </div>
+
+    <div class="ficha-datos">
+
+      <p class="descripcion" itemprop="description">{{ productoSeleccionado.descripcion }}</p>
+
+      <dl class="ficha-grid">
+        <div><dt>Categoría:</dt><dd>{{ productoSeleccionado.categoria }}</dd></div>
+        <div><dt>Modelo:</dt><dd>{{ productoSeleccionado.modelo || '—' }}</dd></div>
+        <div><dt>Color:</dt><dd>{{ productoSeleccionado.color || '—' }}</dd></div>
+        <div><dt>Material:</dt><dd>{{ productoSeleccionado.material || '—' }}</dd></div>
+        <div><dt>Capacidad:</dt><dd>{{ productoSeleccionado.capacidad || productoSeleccionado.envase }}</dd></div>
+        <div><dt>Dimensiones:</dt><dd>{{ productoSeleccionado.dimensiones || '—' }}</dd></div>
+        <div><dt>Peso:</dt><dd>{{ productoSeleccionado.peso || '—' }}</dd></div>
+        <div><dt>Origen:</dt><dd>{{ productoSeleccionado.origen }}</dd></div>
+        <div><dt>Garantía:</dt><dd>{{ productoSeleccionado.garantia || '—' }}</dd></div>
+        <div>
+          <dt>Disponibilidad:</dt>
+          <dd>
+            <span [class.disponible]="productoSeleccionado.disponibilidad" 
+                  [class.agotado]="!productoSeleccionado.disponibilidad">
+              {{ productoSeleccionado.disponibilidad ? 'Disponible' : 'Agotado' }}
+            </span>
+          </dd>
+        </div>
+        <div><dt>Stock:</dt><dd>{{ productoSeleccionado.stock }}</dd></div>
+      </dl>
+
+      <section itemprop="offers" itemscope itemtype="https://schema.org/Offer" class="ficha-precio">
+        <meta itemprop="priceCurrency" content="ARS" />
+        <div><strong>Precio:</strong> <span itemprop="price" class="precio">${{ productoSeleccionado.precio }}</span></div>
+        <div><strong>Cuotas:</strong> Hasta 3 cuotas sin interés de ${{ (productoSeleccionado.precio / 3) | number:'1.0-0' }}</div>
+        <div><strong>Precio sin impuestos:</strong> ${{ (productoSeleccionado.precio / 1.21) | number:'1.2-2' }}</div>
+        <div *ngIf="productoSeleccionado.descuento">
+          <strong class="descuento-badge">Descuento:</strong> <span class="descuento">{{ productoSeleccionado.descuento }}%</span>
+        </div>
+        <link itemprop="availability" href="https://schema.org/InStock" />
+      </section>
+
+      <div class="badge-garantia">✅ 100% Garantía de Satisfacción</div>
+
+      <div class="ficha-botones">
+        <button class="btn comprar-ahora" (click)="agregarAlCarrito(productoSeleccionado); volverAlCatalogo()">🛒 Comprar ahora</button>
+        <button class="btn volver" (click)="volverAlCatalogo()">← Volver al catálogo</button>
+      </div>
+
+    </div>
+  </section>
+</article>

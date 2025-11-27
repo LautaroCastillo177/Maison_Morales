@@ -1,0 +1,92 @@
+/* ============================================= */
+/*        🔥 MODO OSCURO COMPLETO Y CORRECTO      */
+/* ============================================= */
+
+.dark-mode {
+    background-color: #121212 !important;
+    color: #e6e6e6 !important;
+}
+
+/* 🌙 Top bar */
+.dark-mode .top-bar-envio {
+    background-color: #000 !important;
+    color: #f0f0f0 !important;
+}
+
+/* 🌙 Navbar principal */
+.dark-mode .navbar-simple {
+    background-color: #1a1a1a !important;
+}
+
+/* 🌙 Links */
+.dark-mode .nav-link {
+    color: #e6e6e6 !important;
+}
+
+.dark-mode .nav-link.active {
+    color: #ffbe0b !important;
+}
+
+/* 🌙 Botones */
+.dark-mode .btn-outline-dark {
+    border-color: #e6e6e6 !important;
+    color: #e6e6e6 !important;
+}
+
+.dark-mode .btn-outline-dark:hover {
+    background-color: #e6e6e6 !important;
+    color: #111 !important;
+}
+
+/* 🌙 Textos globales */
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode p,
+.dark-mode span,
+.dark-mode a,
+.dark-mode li,
+.dark-mode div {
+    color: #e6e6e6 !important;
+}
+
+/* 🌙 Contenedores blancos */
+.dark-mode .ficha-producto,
+.dark-mode .card,
+.dark-mode .product-list-container,
+.dark-mode .main-content-view {
+    background-color: #1a1a1a !important;
+    color: #e6e6e6 !important;
+}
+
+/* 🌙 Inputs */
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+    background-color: #222 !important;
+    color: #f5f5f5 !important;
+    border-color: #555 !important;
+}
+
+/* 🌙 Cards, bordes y cajas */
+.dark-mode .card {
+    background-color: #222 !important;
+    border-color: #444 !important;
+}
+
+.dark-mode .card * {
+    color: #eee !important;
+}
+
+/* 🌙 Ajuste de imágenes (no se ven afectadas) */
+.dark-mode img {
+    filter: brightness(0.95);
+}
+
+/* Ajuste para que Bootstrap NO pise tu modo oscuro */
+.dark-mode .navbar,
+.dark-mode .navbar * {
+    color: #e6e6e6 !important;
+}

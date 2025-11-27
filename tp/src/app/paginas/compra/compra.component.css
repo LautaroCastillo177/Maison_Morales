@@ -1,0 +1,139 @@
+/* === CONTENEDOR GENERAL === */
+.checkout-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+  font-family: 'Inter', sans-serif;
+  color: #2a2a2a;
+}
+
+.checkout-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #111;
+}
+
+/* === GRID PRINCIPAL === */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+/* === CARD GENERAL === */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  background: #0a66c2;
+  color: #fff;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* === LISTA DE PRODUCTOS === */
+.product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product-item {
+  display: flex;
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.product-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.product-info strong {
+  font-size: 16px;
+  color: #222;
+}
+
+.product-info .desc {
+  font-size: 14px;
+  color: #666;
+  margin: 4px 0;
+}
+
+.product-info small {
+  font-size: 13px;
+  color: #444;
+}
+
+/* === RESUMEN === */
+.resumen-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.resumen-card p {
+  margin: 6px 0;
+}
+
+/* === FORMULARIO DE ENVÍO === */
+.form-control,
+.form-select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.2);
+  outline: none;
+}
+
+/* === BOTÓN CONFIRMAR === */
+.btn-confirm {
+  background: linear-gradient(90deg, #28a745, #218838);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  width: 100%;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-confirm:hover {
+  background: linear-gradient(90deg, #218838, #1e7e34);
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-confirm:disabled {
+  background-color: #b8dfc2;
+  cursor: not-allowed;
+}

@@ -1,0 +1,73 @@
+
+
+
+form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    }
+    
+    label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 15px;
+    }
+    
+    input.form-control,
+    select.form-select {
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+    }
+    
+    input.form-control:focus,
+    select.form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+    }
+    
+    button.btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    }
+    
+    button.btn-primary:hover {
+    background-color: #0056b3;
+    }
+    .form-label {
+        display: block;
+        margin-bottom: 5px;
+        }
+        
+        .mb-3, .my-4 {
+        margin-bottom: 1.5rem;
+        }
+        input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+border-color: #dc3545;
+background-color: #f8d7da;
+}
+
+
+form {
+    max-width: 100%;
+    width: 100%;
+    }
+    @media (min-width: 768px) {
+    form {
+    max-width: 600px;
+    margin: auto;
+    }
+    }
+    h2{
+        font-family: 'Poppins',sans-serif;
+      }
